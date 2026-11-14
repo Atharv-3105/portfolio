@@ -22,7 +22,7 @@ export default function PostPage() {
   return (
     <article className="section">
       <Link className="text-link back" to="/writing">
-        All writing
+        The journal
       </Link>
       <div className="sheet">
         <header className="post-head">

@@ -59,9 +59,9 @@ const posts = readPosts().filter((p) => !p.draft);
 const flagships = projects.filter((p) => p.page);
 
 const routes = [
-  { route: "/", title: "", description: site.description },
+  { route: "/", title: "", description: site.tagline },
   { route: "/work", title: "Work", description: "Projects by Atharva Dwivedi: systems with a model inside, each with what is not done yet." },
-  { route: "/writing", title: "Writing", description: "What broke, why it broke, and what to check first next time." },
+  { route: "/writing", title: "Journal", description: site.journal.intro },
   { route: "/about", title: "About", description: "Who Atharva Dwivedi is, how he got here and how he works." },
   ...flagships.map((p) => ({ route: `/work/${p.slug}`, title: p.name, description: p.line })),
   ...posts.map((p) => ({
@@ -94,9 +94,9 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${esc(site.name)}: writing</title>
+    <title>${esc(site.name)}: ${esc(site.journal.title.toLowerCase())}</title>
     <link>${SITE_URL}/writing</link>
-    <description>${esc(site.description)}</description>
+    <description>${esc(site.journal.intro)}</description>
     <language>en</language>
 ${rssItems}
   </channel>

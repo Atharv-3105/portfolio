@@ -69,7 +69,7 @@ export default function App() {
             Work
           </NavLink>
           <NavLink className="nav-link" to="/writing">
-            Writing
+            Journal
           </NavLink>
           <NavLink className="nav-link" to="/about">
             About

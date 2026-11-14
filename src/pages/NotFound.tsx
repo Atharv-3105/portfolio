@@ -16,7 +16,7 @@ export default function NotFound() {
           See the work
         </Link>
         <Link className="text-link" to="/writing">
-          Read the writing
+          Read the journal
         </Link>
       </div>
     </section>

@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { PostRows, Rocker, inLane, useTitle, type LaneFilter } from "../components/ui.tsx";
+import { site } from "../content/site.ts";
 import { posts, sectionLane } from "../lib/posts.ts";
 
 export default function Writing() {
-  useTitle("Writing");
+  useTitle("Journal");
   const [filter, setFilter] = useState<LaneFilter>("all");
   const [tag, setTag] = useState<string | null>(null);
 
@@ -20,11 +21,12 @@ export default function Writing() {
   return (
     <>
       <header className="page-head">
-        <h1 className="title">Writing</h1>
+        <h1 className="title">{site.journal.title}</h1>
         <p className="lede" style={{ marginBottom: 24 }}>
-          What broke, why it broke, and what I would check first next time. Written so you lose less time than I did.
+          {site.journal.intro}
         </p>
         <Rocker
+          labels={{ ml: site.journal.sections.ml.title, sys: site.journal.sections.backend.title }}
           value={filter}
           onChange={(v) => {
             setFilter(v);

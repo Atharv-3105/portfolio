@@ -58,7 +58,7 @@ export default function About() {
             </a>
           ))}
           <Link className="text-link" to="/writing">
-            Writing
+            Journal
           </Link>
         </div>
       </section>

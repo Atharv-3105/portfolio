@@ -28,11 +28,19 @@ export function Lamp({ lane, hollow = false }: { lane: Lane; hollow?: boolean })
 export type LaneFilter = "all" | "ml" | "sys";
 
 /** The Models / Both / Systems switch. */
-export function Rocker({ value, onChange }: { value: LaneFilter; onChange: (v: LaneFilter) => void }) {
+export function Rocker({
+  value,
+  onChange,
+  labels = { ml: "Models", sys: "Systems" },
+}: {
+  value: LaneFilter;
+  onChange: (v: LaneFilter) => void;
+  labels?: { ml: string; sys: string };
+}) {
   const options: { value: LaneFilter; label: string }[] = [
-    { value: "ml", label: "Models" },
+    { value: "ml", label: labels.ml },
     { value: "all", label: "Both" },
-    { value: "sys", label: "Systems" },
+    { value: "sys", label: labels.sys },
   ];
   return (
     <div className="rocker" role="group" aria-label="Filter by lane">
