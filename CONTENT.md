@@ -3,8 +3,8 @@
 Every post is one `.mdx` file:
 
 ```
-content/posts/ml/<slug>.mdx        → /blog/ml/<slug>        (WhatTheML)
-content/posts/backend/<slug>.mdx   → /blog/backend/<slug>   (WhatTheBackend)
+content/posts/ml/<slug>.mdx        → /writing/ml/<slug>      (WhatTheML)
+content/posts/backend/<slug>.mdx   → /writing/backend/<slug>   (WhatTheBackend)
 ```
 
 The file name is the URL slug. Use kebab-case only (`batching-ollama-embeddings.mdx`).

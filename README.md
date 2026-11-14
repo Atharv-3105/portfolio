@@ -1,83 +1,42 @@
-# ~/atharva_: portfolio + learning journal
+# Atharva Dwivedi: portfolio and writing
 
-Personal site of **Atharva Dwivedi** (Backend & AI/ML engineer): a portfolio home page plus a
-learning journal with two sections, **WhatTheML** and **WhatTheBackend**. Each post is a build log with the same six-part structure: problem, first attempt, what broke, fix, hindsight, and a checklist for readers who are stuck.
+A single-page site built with Vite, React and TypeScript. Posts are MDX files. The design is documented in `docs/superpowers/specs/2026-11-13-portfolio-redesign-design.md`.
 
-- Next.js 15 (App Router) + TypeScript + Tailwind CSS v4, dark theme only
-- Posts are MDX files in `content/posts/`, validated by zod at build time
-- Every page is statically generated. No database, no server code, no env vars required
-- react-three-fiber node graph on the home page (lazy, desktop only, static SVG fallback)
-- SEO: per-page metadata, generated Open Graph/Twitter images, `sitemap.xml`, `robots.txt`, `rss.xml`
-
-## Local development
-
-Requires Node.js 20.9+.
+## Run it
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000 (drafts visible)
+npm run dev
 ```
 
-| Command                                | What it does                                                  |
-| -------------------------------------- | ------------------------------------------------------------- |
-| `npm run dev`                          | Dev server, drafts shown                                      |
-| `npm run new-post -- <ml\|backend> <slug>` | New post from `templates/post.mdx`                        |
-| `npm run check`                        | Validate every post (frontmatter + the six headings)          |
-| `npm run build`                        | `check` (prebuild) + production build                         |
-| `npm start`                            | Serve the production build                                    |
-| `npm run lint` / `npm run typecheck`   | ESLint / TypeScript                                           |
-
-`SHOW_DRAFTS=1 npm run build && npm start` builds production with drafts included, for screenshots.
-
-## Adding a post
+## Build and deploy
 
 ```bash
-npm run new-post -- backend batching-ollama-embeddings
+npm run build
 ```
 
-Fill in the frontmatter and the six sections, set `draft: false`, run `npm run check`, commit.
-The full guide (fields, sections, components, code blocks) is in **[CONTENT.md](./CONTENT.md)**.
+This checks every post, type-checks the code, builds `dist/`, and writes a static HTML page per route so shared links show the right title and description. It also writes `rss.xml`, `sitemap.xml` and `robots.txt`.
 
-## Editing the portfolio
+Deploy the `dist/` folder to any static host. `vercel.json` is included. Set the `SITE_URL` environment variable to your real domain; the default is `https://atharva.vercel.app`.
 
-All home-page content (tagline, stack, projects, experience, links) lives in **`lib/site.ts`**.
-A project card gets a **writeup** link automatically when a published post has the same
-`project` name.
+## Where things live
 
-## Deploying to Vercel
+| What | Where |
+|---|---|
+| Name, headline, links, about page text | `src/content/site.ts` |
+| Projects and their pages | `src/content/projects.ts` |
+| The "expected against measured" readings on the home page | `src/content/bench.ts` |
+| Posts | `content/posts/ml/*.mdx` and `content/posts/backend/*.mdx` |
+| Colours, type and depth | the tokens at the top of `src/styles.css` |
 
-1. Push this repo to GitHub.
-2. On vercel.com: **Add New → Project → Import** the repo. The framework is detected as Next.js; keep the defaults.
-3. Deploy. No environment variables are required.
-4. Optional but recommended: in **Settings → Environment Variables**, set `SITE_URL` to your final domain
-   (e.g. `https://atharvadwivedi.dev`, no trailing slash) and redeploy. Without it, the site uses Vercel's production domain, then the default in `lib/site.ts`.
+## Write a post
 
-`npm run build` runs the post checks first, so a malformed post fails the deploy instead of going live.
-
-## Project structure
-
-```
-app/                       routes (home, /blog, /blog/[section], /blog/[section]/[slug], 404,
-                           sitemap.ts, robots.ts, rss.xml, opengraph images)
-components/home/           hero 3D graph (NodeGraph = r3f, GraphFallback = SVG)
-components/blog/           journal header, sidebar, TOC, project card, search
-components/mdx/            <Callout>, <Figure>, link/table overrides
-content/posts/{ml,backend} the posts (MDX)
-lib/site.ts                portfolio content + SITE_URL
-lib/post-rules.mjs         post schema + heading rules (shared by build and scripts)
-lib/posts.ts               loads/validates posts, grouping, prev/next, TOC
-lib/rehype-journal.ts      numbers H2s 01–06, wraps section 06 in the amber box
-scripts/                   check-posts.mjs, new-post.mjs
-templates/post.mdx         new-post template
-public/                    résumé PDF
+```bash
+npm run new-post -- ml my-post-slug
 ```
 
-Fonts (Space Grotesk, JetBrains Mono; SIL OFL, licences in `app/fonts/`) are self-hosted
-through `next/font/local`, so builds don't depend on reaching Google Fonts.
+See `CONTENT.md` for the frontmatter and the six required sections. Posts are served at `/writing/<section>/<slug>`; old `/blog/...` links redirect.
 
-## TODO before going live
+## One rule
 
-- [ ] **Social links**: fill `linkedin`, `huggingface`, `leetcode` in `lib/site.ts` (empty ones are hidden).
-- [ ] **Domain**: set `SITE_URL` on Vercel, or change `DEFAULT_SITE_URL` in `lib/site.ts` (currently `https://atharva.vercel.app`).
-- [ ] **Posts**: write the first real post per section, then delete `content/posts/*/sample-*.mdx`.
-- [ ] Replace `public/Atharva_Dwivedi_Resume.pdf` whenever the résumé changes (keep the file name).
+Every number on this site must be backed by a repo or a post. Every project lists what is not done yet.

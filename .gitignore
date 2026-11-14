@@ -1,10 +1,9 @@
 # deps
 node_modules/
 
-# next
-.next/
-out/
-next-env.d.ts
+# build output
+dist/
+src/generated/
 *.tsbuildinfo
 
 # env
