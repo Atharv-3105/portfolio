@@ -1155,3 +1155,22 @@ a.brick:active {
   border-radius: var(--r-panel);
   box-shadow: var(--inset);
 }
+
+/* experience: what I built, as a short list under the summary */
+.xp-points {
+  margin: 10px 0 0;
+  padding-left: 1.1em;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  max-width: 36em;
+}
+.xp-points li + li {
+  margin-top: 5px;
+}
+.xp-points li::marker {
+  color: var(--peacock);
+}
+.xp .xp-points li {
+  padding: 0;
+  border: 0;
+}

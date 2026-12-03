@@ -55,7 +55,7 @@ export const projects: Project[] = [
         { value: "128", label: "chunks packed into each embedding request" },
         { value: "8", label: "requests at most to embed a full repo" },
         { value: "6", label: "languages parsed with Tree-sitter" },
-        { value: "111", label: "commits over five months" },
+        { value: "2,239", label: "call edges indexed from gorilla/mux in the demo run" },
       ],
       broke: [
         "Two rate limiters on one API key, because the provider was created in two modules. Combined traffic went over the limit.",

@@ -6,7 +6,7 @@ import { building, flagships } from "../content/projects.ts";
 import { about, site } from "../content/site.ts";
 import { formatDate, postPath, posts, sectionLane, type Section } from "../lib/posts.ts";
 
-type Entry = { role: string; org: string; dates: string; where: string; body: string };
+type Entry = { role: string; org: string; dates: string; where: string; body: string; points: readonly string[] };
 
 function Entries({ items }: { items: readonly Entry[] }) {
   return (
@@ -17,6 +17,13 @@ function Entries({ items }: { items: readonly Entry[] }) {
           <p className="xp-org">{e.org}</p>
           {(e.dates || e.where) && <p className="xp-when">{[e.dates, e.where].filter(Boolean).join(", ")}</p>}
           {e.body && <p className="xp-body">{e.body}</p>}
+          {e.points.length > 0 && (
+            <ul className="xp-points">
+              {e.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ol>
