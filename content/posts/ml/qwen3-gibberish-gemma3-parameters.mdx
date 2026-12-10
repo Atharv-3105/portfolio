@@ -59,7 +59,7 @@ for l in range(model_config["n_layers"]):
 
 Every layer's weights get written into block 1, one after another. Block 1 ends up with layer 27's weights, and the other 27 blocks keep their random initialization. And the shape check passes every single time, because all 28 blocks have *identical* shapes. Shape checking catches "wrong tensor". It can't catch "right tensor, wrong place".
 
-One honest caveat: that cell was edited after the run (the notebook shows it without an execution count), so I can't prove from the notebook alone that this exact line produced that exact output. But a `1` where an `l` should be is precisely the kind of bug that produces fluent-looking garbage.
+A caveat: that cell was edited after the run (the notebook shows it without an execution count), so I can't prove from the notebook alone that this exact line produced that exact output. But a `1` where an `l` should be is precisely the kind of bug that produces fluent-looking garbage.
 
 **A month later, Gemma 3 270M worked**, with the loader doing `block = model.blocks[l]`:
 

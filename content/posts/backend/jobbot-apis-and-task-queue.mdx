@@ -25,7 +25,7 @@ Two problems, really.
 
 ## What I tried first
 
-For listings, I tried the browser route first, and ran straight into bot protection (DataDome). I tried what everyone tries: residential proxies, simulating human behaviour (random delays, typing speed, scrolling), headless and headed browsers. None of it became something I could trust to run unattended. Bot protection is literally a team whose job is to beat you, and they get to update their side whenever they want.
+For listings, I tried the browser route first, and ran straight into bot protection (DataDome). I tried what everyone tries: residential proxies, simulating human behaviour (random delays, typing speed, scrolling), headless and headed browsers. None of it became something I could trust to run unattended. Behind bot protection is a team whose job is to beat you, and they get to update their side whenever they want.
 
 For the bot, the first task queue was the simplest thing that works:
 
@@ -39,7 +39,7 @@ self.task_id = hashlib.md5(hash_input.encode()).hexdigest()
 
 ## What broke, and why
 
-**Scraping was the wrong fight.** The breakthrough wasn't a better stealth trick. It was noticing that a lot of startups host their careers pages on an applicant tracking system (Greenhouse, Lever, Ashby), and **those publish public, unauthenticated job-board APIs**. Same data, as JSON, with no browser involved.
+**Scraping was the wrong fight.** What worked was a different question: where else does this data live? A lot of startups host their careers pages on an applicant tracking system (Greenhouse, Lever, Ashby), and **those publish public, unauthenticated job-board APIs**. Same data, as JSON, with no browser involved.
 
 Even with clean JSON, matching was harder than expected. My Lever crawler first matched the search keyword against title + description, and that's far too loose: a "backend" keyword matches plenty of descriptions for jobs that aren't backend jobs. It now matches against the title only. The Greenhouse crawler needed its location extraction fixed too.
 

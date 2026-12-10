@@ -12,7 +12,7 @@ tldr: "F.mse_loss with mismatched shapes only warns, and when the shapes happen 
 status: "Done · 20 epochs on CIFAR-10"
 ---
 
-A VQ-VAE is an autoencoder with a twist: instead of a continuous latent, the encoder's output at each spatial position is snapped to the nearest vector in a learned **codebook**. The decoder only ever sees codebook vectors. That's how you get discrete "image tokens", the same idea later image-generation models build on.
+A VQ-VAE is an autoencoder with a discrete latent: the encoder's output at each spatial position is snapped to the nearest vector in a learned **codebook**. The decoder only ever sees codebook vectors. That's how you get discrete "image tokens".
 
 My setup (August 2025): CIFAR-10 resized to 64×64, a conv encoder with residual and attention blocks, a codebook of 1,024 vectors of size 256, β = 0.25, batch 32, 20 epochs, logged to W&B.
 
@@ -94,12 +94,12 @@ commitment_loss = F.mse_loss(z_orig, quantized.detach())   # moves the encoder
 loss = codebook_loss + self.beta * commitment_loss
 ```
 
-**Keep the README honest.** It currently says the final loss is "~0.061". The notebook says 0.0061. One wrong decimal place, ten times off.
+**Fix the README's number.** It currently says the final loss is "~0.061". The notebook says 0.0061. One wrong decimal place, ten times off.
 
 ## If you're stuck on this
 
 - **Run every new module on a tiny dummy batch first** and print every intermediate shape. Two minutes now saves an evening later.
-- **Never ignore a PyTorch `UserWarning` about sizes.** It's not noise. It means two tensors don't line up.
+- **Never ignore a PyTorch `UserWarning` about sizes.** It means two tensors don't line up.
 - When a function holds the same tensor in two layouts, **keep the original untouched** and only ever permute copies.
 - Know when you need `.contiguous()`: `view` needs contiguous memory, and `permute` doesn't give you that.
 - For VQ-VAE specifically, the three things that go wrong are the shape bookkeeping above, which term gets β, and the straight-through estimator. Check all three against the paper's equations, not against a blog post (including this one).

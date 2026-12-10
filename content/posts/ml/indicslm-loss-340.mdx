@@ -88,7 +88,7 @@ For the tokenizer, letters and marks are matched together:
 
 **Assert step-0 loss in code.** One line, `assert abs(loss0 - math.log(vocab)) < 1.0`, before the training loop. It would have caught this in seconds instead of in a smoke test.
 
-**Be honest about scale from the start.** ~102M pretraining tokens for ~22M parameters is a 4.6:1 ratio. Chinchilla-optimal is about 20:1, so this model is knowingly undertrained, and the eval shows it. With greedy decoding it ends cleanly about 73% of the time but gets stuck in a loop on ~37% of prompts (Marathi is worst), and it got **0%** of scheme URLs right. On a quick check, DPO (lr 1e-6, β 0.1, untuned) didn't visibly beat the SFT model. I'd rather publish those numbers than hide them.
+**Size the data to the model from the start.** ~102M pretraining tokens for ~22M parameters is a 4.6:1 ratio. Chinchilla-optimal is about 20:1, so this model is knowingly undertrained, and the eval shows it. With greedy decoding it ends cleanly about 73% of the time but gets stuck in a loop on ~37% of prompts (Marathi is worst), and it got **0%** of scheme URLs right. On a quick check, DPO (lr 1e-6, β 0.1, untuned) didn't visibly beat the SFT model.
 
 **Treat Kaggle like flaky infrastructure, because it is.** Everything below happened to me:
 

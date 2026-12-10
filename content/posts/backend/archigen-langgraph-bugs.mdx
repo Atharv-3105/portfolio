@@ -32,7 +32,7 @@ A multi-step LLM pipeline has a lot of paths that a demo never touches. The happ
 
 The validator checks the generated Excalidraw elements with plain code. Every arrow's `startBinding`/`endBinding` has to point at an element that exists, every text label's `containerId` has to point at a rectangle, and no two boxes may overlap (an O(n²) bounding-box check, which is fine for diagrams with a few dozen nodes).
 
-If validation fails, a conditional edge sends the state to Repair: an LLM that gets the original intent, the current graph as JSON and the validator's error list, and returns a corrected graph that goes back through layout. A counter stops it after 3 attempts. If it still fails, the user gets an error instead of a broken diagram. I chose "correct or nothing" on purpose. A diagram with arrows pointing at nothing is worse than an honest "try again".
+If validation fails, a conditional edge sends the state to Repair: an LLM that gets the original intent, the current graph as JSON and the validator's error list, and returns a corrected graph that goes back through layout. A counter stops it after 3 attempts. If it still fails, the user gets an error instead of a broken diagram. I chose "correct or nothing" on purpose. A diagram with arrows pointing at nothing is worse than a plain "try again".
 
 ```python title="backend/graph/graph.py"
 def route_after_validator(state: ArchitectureState):
@@ -86,7 +86,7 @@ Reusing the same quote type inside an f-string is only legal from Python 3.12 (P
 await asyncio.sleep(0.05)
 ```
 
-It's still in `main.py`. The frontend's stream reader already splits on `\n\n` and keeps the incomplete tail in a buffer, so merged chunks are handled. The sleep is a workaround, not a fix. If you're copying this pattern, don't copy the sleep.
+It's still in `main.py`. The frontend's stream reader already splits on `\n\n` and keeps the incomplete tail in a buffer, so merged chunks are handled. The sleep hides a race I never pinned down. If you're copying this pattern, don't copy the sleep.
 
 ## The fix
 

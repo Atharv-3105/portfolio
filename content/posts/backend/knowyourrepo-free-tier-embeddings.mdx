@@ -16,7 +16,7 @@ KnowYourRepo: you paste a GitHub URL, and it clones the repo, parses it with Tre
 
 I have one hard rule for side projects: **free tiers only**. No card on file. That rule turned out to be the most useful design constraint in this whole project.
 
-This stretch of the project (September 2026) was pair-programmed with Claude, and the commit messages say so. The bugs and the constraints were very real either way.
+This stretch of the project (September 2026) was pair-programmed with Claude, and the commit messages say so. The bugs and the limits below happened either way.
 
 ## The problem
 
@@ -48,7 +48,7 @@ So `POST /repos` didn't return until the whole repo was cloned, parsed and embed
 
 **4. One GIF killed a batch.** Ingesting `psf/requests`, embedding stopped after **512 of 750 chunks**. Its test suite contains a `data:image/gif` literal. OpenRouter's server treats text like a base64 data URI or an image URL as an *image* input, and rejected the entire batch with a 400.
 
-**5. 16 workers and a queue of 2.** This one's just embarrassing. The worker pool's constructor was `NewPool(bufferSize, size int, ...)`. The call site passed `(IngestionWorkerCount, IngestionQueueSize)`, which is 2 and 16. Both are `int`, so the compiler was perfectly happy. For 24 days the pool ran **16 concurrent ingestions with a queue of 2**, which is the exact opposite of what you want when every ingestion is competing for 20 requests a minute.
+**5. 16 workers and a queue of 2.** This one's embarrassing. The worker pool's constructor was `NewPool(bufferSize, size int, ...)`. The call site passed `(IngestionWorkerCount, IngestionQueueSize)`, which is 2 and 16. Both are `int`, so the compiler was perfectly happy. For 24 days the pool ran **16 concurrent ingestions with a queue of 2**, which is the exact opposite of what you want when every ingestion is competing for 20 requests a minute.
 
 ## The fix
 
